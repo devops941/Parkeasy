@@ -1,9 +1,11 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+const parsedPort = Number.parseInt(process.env.PORT ?? '', 10);
+
 export const config = {
   env: process.env.NODE_ENV || 'development',
-  port: parseInt(process.env.PORT || '5000', 10),
+  port: Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536 ? parsedPort : 5000,
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/parkeasy?replicaSet=rs0',
   jwt: {
     accessSecret: process.env.JWT_ACCESS_SECRET || 'parkeasy_access_secret_fallback',
